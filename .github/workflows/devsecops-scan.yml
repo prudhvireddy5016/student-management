@@ -1,0 +1,25 @@
+# DevSecOps Security Scan — managed by SecureYours
+# Do not modify. Scans are triggered from the DevSecOps dashboard.
+name: DevSecOps Security Scan
+on:
+  workflow_dispatch:
+    inputs:
+      job_id:
+        description: Scan Job ID
+        required: true
+        type: string
+      scanners:
+        description: Scanners to run
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  security-events: write
+
+jobs:
+  security-scan:
+    uses: prudhvireddy20/scan-engine/.github/workflows/reusable-scan.yml@main
+    with:
+      job_id: ${{inputs.job_id}}
+      scanners: ${{inputs.scanners}}
